@@ -1,0 +1,51 @@
+# Binários para múltiplas plataformas
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Arquivos de teste
+*.test
+
+# Arquivos de saída do aplicativo
+*.out
+
+# Arquivos de log
+*.log
+
+# Arquivos de configuração local
+.env
+.env.local
+
+# Diretório de módulos Go
+vendor/
+
+# Arquivos temporários
+*.tmp
+*.swp
+*.bak
+
+# Dados do banco de dados PostgreSQL (não commitar dados reais)
+db/
+
+# Arquivos do IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+
+# Arquivos de build
+dist/
+build/
+
+# Arquivos de cobertura de teste
+*.cover
+coverage.html
+
+# Arquivos de Docker (se não quiser commitar imagens locais)
+# docker-compose.override.yml
