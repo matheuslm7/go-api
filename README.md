@@ -1,139 +1,253 @@
 # Go Product API
 
-Uma API REST simples para gerenciamento de produtos, construída em Go usando o framework Gin, PostgreSQL como banco de dados e Docker para containerização. Segue a arquitetura limpa (Clean Architecture) com camadas de controller, usecase e repository.
+![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![Gin](https://img.shields.io/badge/Gin-Framework-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?style=for-the-badge&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-## Funcionalidades
+A REST API for product management built with Go and the Gin framework, following Clean Architecture principles.
 
-- Criar, listar, buscar, atualizar e deletar produtos.
-- Validação de dados e tratamento de erros.
-- Suporte a internacionalização (i18n) com arquivos JSON para mensagens em diferentes idiomas.
-- Containerização com Docker e Docker Compose.
+## About
 
-## Requisitos
+This project was built as a study of Go for high-performance backend services. It explores Clean Architecture in Go, separating concerns into distinct layers: controller, usecase, and repository. It also implements i18n support for multilingual error messages — a pattern rarely seen in beginner Go projects.
 
-- Go 1.25.0 ou superior
-- Docker e Docker Compose
-- PostgreSQL (via Docker)
+## Tech Stack
 
-## Instalação
+- **Language:** Go 1.21+
+- **Framework:** Gin
+- **Database:** PostgreSQL
+- **Architecture:** Clean Architecture (controller → usecase → repository)
+- **Infrastructure:** Docker + Docker Compose
+- **i18n:** JSON-based message files for multilingual support
 
-1. Clone o repositório:
+## Getting Started
 
-   ```bash
-   git clone https://github.com/matheuslm7/go-api.git
-   cd go-api
-   ```
+### Prerequisites
 
-2. Instale as dependências:
+- Go 1.21+
+- Docker and Docker Compose
 
-   ```bash
-   go mod tidy
-   ```
+### Running locally
 
-3. Inicie o banco de dados com Docker Compose:
-
-   ```bash
-   docker compose up -d go_db
-   ```
-
-4. Execute a aplicação:
-   ```bash
-   cd cmd
-   go run main.go
-   ```
-
-A API estará disponível em `http://localhost:8080`.
-
-## Uso
-
-### Endpoints da API
-
-- `GET /v1/ping` - Verifica se a API está funcionando.
-- `GET /v1/products` - Lista todos os produtos.
-- `GET /v1/product/:id` - Busca um produto por ID.
-- `POST /v1/product` - Cria um novo produto.
-- `PUT /v1/product/:id` - Atualiza um produto existente.
-- `DELETE /v1/product/:id` - Deleta um produto por ID.
-
-### Exemplos de Requisições
-
-#### Criar Produto
-
+**1. Clone the repository**
 ```bash
-curl -X POST http://localhost:8080/v1/product \
-  -H "Content-Type: application/json" \
-  -d '{"name": "Produto Exemplo", "price": 29.99}'
+git clone https://github.com/matheuslm7/go-api.git
+cd go-api
 ```
 
-#### Listar Produtos
-
+**2. Install dependencies**
 ```bash
-curl http://localhost:8080/v1/products
+go mod tidy
 ```
 
-#### Atualizar Produto
-
+**3. Start the database**
 ```bash
-curl -X PUT http://localhost:8080/v1/product/1 \
-  -H "Content-Type: application/json" \
-  -d '{"name": "Produto Atualizado", "price": 39.99}'
+docker compose up -d go_db
 ```
 
-#### Deletar Produto
-
+**4. Run the application**
 ```bash
-curl -X DELETE http://localhost:8080/v1/product/1
+cd cmd
+go run main.go
 ```
 
-## Estrutura do Projeto
+The API will be available at `http://localhost:8080`
 
-```
-.
-├── cmd/
-│   └── main.go              # Ponto de entrada da aplicação
-├── controller/
-│   └── product_controller.go # Handlers HTTP
-├── usecase/
-│   └── product_usecase.go   # Lógica de negócio
-├── repository/
-│   └── product_repository.go # Acesso ao banco de dados
-├── model/
-│   └── product.go           # Estruturas de dados
-├── db_connect/
-│   └── conn.go              # Conexão com PostgreSQL
-├── docker-compose.yml       # Configuração Docker
-├── go.mod                   # Dependências Go
-├── .gitignore               # Arquivos ignorados pelo Git
-├── LICENSE.md               # Licença do projeto
-└── README.md                # Este arquivo
-```
-
-## Docker
-
-Para rodar tudo em containers:
-
+Or run everything with Docker:
 ```bash
 docker compose up -d
 ```
 
-Isso inicia o PostgreSQL na porta 5433 e a API na porta 8080.
+This starts PostgreSQL on port 5433 and the API on port 8080.
 
-## Testes
+## API Endpoints
 
-Para executar os testes:
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/v1/ping` | Health check |
+| GET | `/v1/products` | List all products |
+| GET | `/v1/product/:id` | Get product by ID |
+| POST | `/v1/product` | Create product |
+| PUT | `/v1/product/:id` | Update product |
+| DELETE | `/v1/product/:id` | Delete product |
 
+## Example Requests
+
+**Create product**
+```bash
+curl -X POST http://localhost:8080/v1/product \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Example Product", "price": 29.99}'
+```
+
+**List products**
+```bash
+curl http://localhost:8080/v1/products
+```
+
+**Update product**
+```bash
+curl -X PUT http://localhost:8080/v1/product/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Updated Product", "price": 39.99}'
+```
+
+**Delete product**
+```bash
+curl -X DELETE http://localhost:8080/v1/product/1
+```
+
+## Project Structure
+```
+.
+├── cmd/
+│   └── main.go                 # Application entry point
+├── controller/
+│   └── product_controller.go   # HTTP handlers
+├── usecase/
+│   └── product_usecase.go      # Business logic
+├── repository/
+│   └── product_repository.go   # Database access
+├── model/
+│   └── product.go              # Data structures
+├── db_connect/
+│   └── conn.go                 # PostgreSQL connection
+├── docker-compose.yml          # Docker configuration
+├── go.mod                      # Dependencies
+└── README.md
+```
+
+## Running Tests
 ```bash
 go test ./...
 ```
 
-## Contribuição
+## License
 
-1. Fork o projeto.
-2. Crie uma branch para sua feature (`git checkout -b feature/nova-feature`).
-3. Commit suas mudanças (`git commit -am 'Adiciona nova feature'`).
-4. Push para a branch (`git push origin feature/nova-feature`).
-5. Abra um Pull Request.
+This project is licensed under the MIT License. See the [LICENSE](LICENSE.md) file for details.# Go Product API
 
-## Licença
+![Go](https://img.shields.io/badge/Go-1.21+-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![Gin](https://img.shields.io/badge/Gin-Framework-00ADD8?style=for-the-badge&logo=go&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?style=for-the-badge&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
-Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+A REST API for product management built with Go and the Gin framework, following Clean Architecture principles.
+
+## About
+
+This project was built as a study of Go for high-performance backend services. It explores Clean Architecture in Go, separating concerns into distinct layers: controller, usecase, and repository. It also implements i18n support for multilingual error messages — a pattern rarely seen in beginner Go projects.
+
+## Tech Stack
+
+- **Language:** Go 1.21+
+- **Framework:** Gin
+- **Database:** PostgreSQL
+- **Architecture:** Clean Architecture (controller → usecase → repository)
+- **Infrastructure:** Docker + Docker Compose
+- **i18n:** JSON-based message files for multilingual support
+
+## Getting Started
+
+### Prerequisites
+
+- Go 1.21+
+- Docker and Docker Compose
+
+### Running locally
+
+**1. Clone the repository**
+```bash
+git clone https://github.com/matheuslm7/go-api.git
+cd go-api
+```
+
+**2. Install dependencies**
+```bash
+go mod tidy
+```
+
+**3. Start the database**
+```bash
+docker compose up -d go_db
+```
+
+**4. Run the application**
+```bash
+cd cmd
+go run main.go
+```
+
+The API will be available at `http://localhost:8080`
+
+Or run everything with Docker:
+```bash
+docker compose up -d
+```
+
+This starts PostgreSQL on port 5433 and the API on port 8080.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/v1/ping` | Health check |
+| GET | `/v1/products` | List all products |
+| GET | `/v1/product/:id` | Get product by ID |
+| POST | `/v1/product` | Create product |
+| PUT | `/v1/product/:id` | Update product |
+| DELETE | `/v1/product/:id` | Delete product |
+
+## Example Requests
+
+**Create product**
+```bash
+curl -X POST http://localhost:8080/v1/product \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Example Product", "price": 29.99}'
+```
+
+**List products**
+```bash
+curl http://localhost:8080/v1/products
+```
+
+**Update product**
+```bash
+curl -X PUT http://localhost:8080/v1/product/1 \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Updated Product", "price": 39.99}'
+```
+
+**Delete product**
+```bash
+curl -X DELETE http://localhost:8080/v1/product/1
+```
+
+## Project Structure
+```
+.
+├── cmd/
+│   └── main.go                 # Application entry point
+├── controller/
+│   └── product_controller.go   # HTTP handlers
+├── usecase/
+│   └── product_usecase.go      # Business logic
+├── repository/
+│   └── product_repository.go   # Database access
+├── model/
+│   └── product.go              # Data structures
+├── db_connect/
+│   └── conn.go                 # PostgreSQL connection
+├── docker-compose.yml          # Docker configuration
+├── go.mod                      # Dependencies
+└── README.md
+```
+
+## Running Tests
+```bash
+go test ./...
+```
+
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE.md) file for details.
