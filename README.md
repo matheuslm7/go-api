@@ -120,7 +120,7 @@ Isso inicia o PostgreSQL na porta 5433 e a API na porta 8080.
 
 ## Testes
 
-Para executar os testes (se houver):
+Para executar os testes:
 
 ```bash
 go test ./...
